@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Contrato estável: os plugins de fontes privadas referenciam só este projeto. Sem dependências de pacote. -->
+    <RootNamespace>Desconfiometro.Coleta</RootNamespace>
+  </PropertyGroup>
+</Project>

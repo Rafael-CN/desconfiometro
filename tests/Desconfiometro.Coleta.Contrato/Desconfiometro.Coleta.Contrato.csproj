@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Biblioteca de testes: não roda sozinha. Cada fonte (pública ou plugin privado) herda as classes abstratas. -->
+    <RootNamespace>Desconfiometro.Coleta.Contrato</RootNamespace>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.extensibility.core" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Desconfiometro.Coleta.Abstractions\Desconfiometro.Coleta.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

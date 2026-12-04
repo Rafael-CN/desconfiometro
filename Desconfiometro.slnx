@@ -2,6 +2,8 @@
   <Folder Name="/src/">
     <Project Path="src/Desconfiometro.AppHost/Desconfiometro.AppHost.csproj" />
     <Project Path="src/Desconfiometro.BuildingBlocks/Desconfiometro.BuildingBlocks.csproj" />
+    <Project Path="src/Desconfiometro.Coleta.Abstractions/Desconfiometro.Coleta.Abstractions.csproj" />
+    <Project Path="src/Desconfiometro.Coleta.Fake/Desconfiometro.Coleta.Fake.csproj" />
     <Project Path="src/Desconfiometro.Contracts/Desconfiometro.Contracts.csproj" />
     <Project Path="src/Desconfiometro.Domain/Desconfiometro.Domain.csproj" />
     <Project Path="src/Desconfiometro.Laudo.Referencia/Desconfiometro.Laudo.Referencia.csproj" />
@@ -18,6 +20,9 @@
     <Project Path="src/Services/Desconfiometro.Painel/Desconfiometro.Painel.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Desconfiometro.Coleta.Contrato/Desconfiometro.Coleta.Contrato.csproj" />
+    <Project Path="tests/Desconfiometro.Coleta.Fake.Tests/Desconfiometro.Coleta.Fake.Tests.csproj" />
+    <Project Path="tests/Desconfiometro.Coletor.Tests/Desconfiometro.Coletor.Tests.csproj" />
     <Project Path="tests/Desconfiometro.Domain.Tests/Desconfiometro.Domain.Tests.csproj" />
     <Project Path="tests/Desconfiometro.Laudo.Referencia.Tests/Desconfiometro.Laudo.Referencia.Tests.csproj" />
     <Project Path="tests/Desconfiometro.IntegrationTests/Desconfiometro.IntegrationTests.csproj" />

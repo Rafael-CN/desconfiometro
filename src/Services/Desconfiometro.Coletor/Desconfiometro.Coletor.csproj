@@ -4,5 +4,8 @@
     <ProjectReference Include="..\..\Desconfiometro.Contracts\Desconfiometro.Contracts.csproj" />
     <ProjectReference Include="..\..\Desconfiometro.Domain\Desconfiometro.Domain.csproj" />
     <ProjectReference Include="..\..\Desconfiometro.BuildingBlocks\Desconfiometro.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\..\Desconfiometro.Coleta.Abstractions\Desconfiometro.Coleta.Abstractions.csproj" />
+    <!-- A fonte fake só é registrada em Development (ver Program.cs). -->
+    <ProjectReference Include="..\..\Desconfiometro.Coleta.Fake\Desconfiometro.Coleta.Fake.csproj" />
   </ItemGroup>
 </Project>
