@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Biblioteca de testes reutilizável: quem implementa ILaudoEngine (inclusive em outro repositório)
+         referencia este projeto, ou o pacote gerado a partir dele, e herda a classe base. -->
+    <IsPackable>true</IsPackable>
+    <PackageId>Desconfiometro.Laudo.Contrato</PackageId>
+    <Description>Testes de contrato do ILaudoEngine: o que qualquer motor de laudo precisa cumprir.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- Nomes de teste com sublinhado, como no resto do repositório. -->
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.extensibility.core" />
+    <PackageReference Include="xunit.v3.assert" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Desconfiometro.Domain\Desconfiometro.Domain.csproj" />
+    <ProjectReference Include="..\Desconfiometro.Sinteticos\Desconfiometro.Sinteticos.csproj" />
+  </ItemGroup>
+</Project>

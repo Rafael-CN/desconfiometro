@@ -3,6 +3,7 @@
     <ProjectReference Include="..\..\Desconfiometro.ServiceDefaults\Desconfiometro.ServiceDefaults.csproj" />
     <ProjectReference Include="..\..\Desconfiometro.Contracts\Desconfiometro.Contracts.csproj" />
     <ProjectReference Include="..\..\Desconfiometro.Domain\Desconfiometro.Domain.csproj" />
+    <ProjectReference Include="..\..\Desconfiometro.Laudo.Referencia\Desconfiometro.Laudo.Referencia.csproj" />
     <ProjectReference Include="..\..\Desconfiometro.BuildingBlocks\Desconfiometro.BuildingBlocks.csproj" />
   </ItemGroup>
 </Project>

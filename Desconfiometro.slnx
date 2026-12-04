@@ -5,6 +5,7 @@
     <Project Path="src/Desconfiometro.Contracts/Desconfiometro.Contracts.csproj" />
     <Project Path="src/Desconfiometro.Domain/Desconfiometro.Domain.csproj" />
     <Project Path="src/Desconfiometro.Laudo.Referencia/Desconfiometro.Laudo.Referencia.csproj" />
+    <Project Path="src/Desconfiometro.Laudo.Contrato/Desconfiometro.Laudo.Contrato.csproj" />
     <Project Path="src/Desconfiometro.Sinteticos/Desconfiometro.Sinteticos.csproj" />
     <Project Path="src/Desconfiometro.ServiceDefaults/Desconfiometro.ServiceDefaults.csproj" />
   </Folder>

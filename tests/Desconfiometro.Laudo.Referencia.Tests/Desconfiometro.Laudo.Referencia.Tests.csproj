@@ -13,5 +13,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Desconfiometro.Laudo.Referencia\Desconfiometro.Laudo.Referencia.csproj" />
     <ProjectReference Include="..\..\src\Desconfiometro.Sinteticos\Desconfiometro.Sinteticos.csproj" />
+    <ProjectReference Include="..\..\src\Desconfiometro.Laudo.Contrato\Desconfiometro.Laudo.Contrato.csproj" />
   </ItemGroup>
 </Project>
