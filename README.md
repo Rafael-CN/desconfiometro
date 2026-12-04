@@ -2,10 +2,97 @@
 
 Diz se a promoção é real.
 
-Tu cadastra o produto que quer. O Desconfiômetro acompanha o preço e só avisa quando ele está de fato abaixo do normal, com um laudo: preço justo, desvio, veredito e o motivo.
+Tu cadastra o produto que quer. O Desconfiômetro acompanha o preço e só avisa quando ele está de fato abaixo do normal, com um laudo: preço justo, desvio, veredito e o motivo em uma linha.
 
-Em construção. Stack: .NET 10, Aspire, PostgreSQL, RabbitMQ, OpenTelemetry.
+> Em construção. Ainda não há versão publicada.
+
+## O problema
+
+Promoção falsa é comum. Segundo o Procon-SP, só 4,48% dos consumidores veem desconto real. Em levantamento do Procon Vitória (2025), 7 de cada 10 itens estavam mais caros na semana da Black Friday.
+
+Sites de histórico mostram a curva, mas não julgam. Grupos de ofertas alertam tudo, sem filtro. O Desconfiômetro faz o julgamento: compara o preço de agora com o histórico do produto e diz se o desconto existe.
+
+## Exemplo de laudo
+
+Dado fictício, só para ilustrar o formato.
+
+```text
+Produto:   Fone sem fio XYZ (exemplo)
+Preço:     R$ 199,00
+Preço justo (faixa): R$ 240 a R$ 265
+Desvio:    abaixo da mediana do histórico
+Veredito:  boa
+Motivo:    abaixo da faixa normal e sem alta recente antes do desconto.
+```
+
+Vereditos possíveis: boa, joia, forte, suspeito, falsa e "sem laudo ainda" (quando o histórico é curto demais para julgar).
+
+## Arquitetura
+
+Serviços pequenos, cortados onde a fronteira entre aberto e fechado muda. Falam entre si só por evento, via RabbitMQ.
+
+```mermaid
+flowchart LR
+    F[Fontes públicas de ofertas] --> C[coletor]
+    C -->|OfertaColetada| MQ{{RabbitMQ}}
+    MQ --> A[agregador]
+    A -->|PrecoRegistrado| MQ
+    MQ --> L[laudo]
+    L -->|LaudoEmitido| MQ
+    MQ --> N[notificador]
+    N -->|AlertaEnviado| MQ
+    N --> T[Telegram]
+    API[api] -->|item cadastrado| MQ
+    API -->|laudo sob demanda| L
+    P[painel Blazor] --> API
+    A --- DB[(PostgreSQL + pgvector)]
+    L --- DB
+    N --- DB
+    API --- DB
+```
+
+Cada serviço grava no próprio schema do Postgres. Quem grava e publica usa outbox transacional. Decisões em [`docs/adr/`](docs/adr/).
+
+## Stack
+
+- .NET 10 e C# 14
+- .NET Aspire para subir tudo local
+- PostgreSQL com pgvector
+- RabbitMQ
+- OpenTelemetry
+- Blazor no painel
+
+## Como rodar
+
+Pré-requisitos: SDK do .NET 10 e Docker de pé.
+
+```bash
+dotnet run --project src/Desconfiometro.AppHost
+```
+
+O Aspire sobe o Postgres, o RabbitMQ e os serviços, e abre o painel de observabilidade local.
+
+## O que não está aqui
+
+Este repositório tem a engenharia inteira, com um motor de referência que funciona. Fica de fora, num repositório privado:
+
+- o motor de produção do laudo;
+- o casamento de produto afinado;
+- as fontes privadas de ofertas;
+- os dados e a configuração de produção.
+
+Isso é o que faz o produto real funcionar. Mostro em entrevista.
+
+O motor de referência (mediana e faixas fixas) roda atrás da mesma interface, `ILaudoEngine`. Quem clona o repo recebe um sistema completo e honesto, mas não o laudo de produção. Ver [ADR 0001](docs/adr/0001-dois-repositorios-e-plugins.md) e [ADR 0004](docs/adr/0004-motor-plugavel.md).
+
+## Roadmap
+
+1. **Base local:** solução .NET, domínio testado, persistência, Aspire.
+2. **Coleta oficial:** fonte pública de ofertas e teste de contrato para todo coletor.
+3. **Laudo e alerta:** motor de referência, bot, outbox e consumidor idempotente.
+4. **Painel e demo:** painel Blazor e demo pública com dados sintéticos.
+5. **Produção:** deploy em VM com Compose; Kubernetes depois.
 
 ## Licença
 
-O código é MIT. O nome Desconfiômetro e a marca não estão cobertos pela licença.
+O código é MIT (ver [LICENSE](LICENSE)). O nome Desconfiômetro e a marca não estão cobertos pela licença.
