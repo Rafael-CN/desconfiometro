@@ -4,6 +4,8 @@
     <Project Path="src/Desconfiometro.BuildingBlocks/Desconfiometro.BuildingBlocks.csproj" />
     <Project Path="src/Desconfiometro.Contracts/Desconfiometro.Contracts.csproj" />
     <Project Path="src/Desconfiometro.Domain/Desconfiometro.Domain.csproj" />
+    <Project Path="src/Desconfiometro.Laudo.Referencia/Desconfiometro.Laudo.Referencia.csproj" />
+    <Project Path="src/Desconfiometro.Sinteticos/Desconfiometro.Sinteticos.csproj" />
     <Project Path="src/Desconfiometro.ServiceDefaults/Desconfiometro.ServiceDefaults.csproj" />
   </Folder>
   <Folder Name="/src/Services/">
@@ -16,6 +18,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Desconfiometro.Domain.Tests/Desconfiometro.Domain.Tests.csproj" />
+    <Project Path="tests/Desconfiometro.Laudo.Referencia.Tests/Desconfiometro.Laudo.Referencia.Tests.csproj" />
     <Project Path="tests/Desconfiometro.IntegrationTests/Desconfiometro.IntegrationTests.csproj" />
   </Folder>
 </Solution>

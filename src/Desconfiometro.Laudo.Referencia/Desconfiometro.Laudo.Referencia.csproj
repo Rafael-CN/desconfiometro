@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="Desconfiometro.Laudo.Referencia.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Desconfiometro.Domain\Desconfiometro.Domain.csproj" />
+  </ItemGroup>
+</Project>
