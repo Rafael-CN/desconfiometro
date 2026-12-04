@@ -72,6 +72,16 @@ dotnet run --project src/Desconfiometro.AppHost
 
 O Aspire sobe o Postgres, o RabbitMQ e os serviços, e abre o painel de observabilidade local.
 
+### Demo no navegador
+
+A demo (`src/Desconfiometro.Demo`) é um Blazor WebAssembly que roda o motor de referência sobre séries sintéticas, sem servidor. Também aceita a tua própria lista de preços.
+
+```bash
+dotnet run --project src/Desconfiometro.Demo
+```
+
+Para publicar como site estático, `dotnet publish src/Desconfiometro.Demo -c Release` e sirva a pasta `wwwroot` da saída. Ver [ADR 0006](docs/adr/0006-demo-estatica.md).
+
 ## O que não está aqui
 
 Este repositório tem a engenharia inteira, com um motor de referência que funciona. Fica de fora, num repositório privado:

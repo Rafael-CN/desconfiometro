@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Demo do Desconfiômetro: veja o histórico de preço e o laudo que diz se a promoção é real." />
+    <meta name="theme-color" content="#F9F5ED" />
+    <title>Desconfiômetro · diz se a promoção é real</title>
+    <base href="/" />
+    <link rel="preload" id="webassembly" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/app#[.{fingerprint}].css" />
+    <script type="importmap"></script>
+</head>
+
+<body>
+    <div id="app">
+        <div class="carregando" role="status">
+            <p class="marca">Desconfi<span class="circunflexo">ô</span>metro</p>
+            <p>Carregando o motor…</p>
+        </div>
+    </div>
+
+    <div id="blazor-error-ui" role="alert">
+        Algo deu errado. <a href="." class="reload">Recarregar</a>
+    </div>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+</body>
+
+</html>

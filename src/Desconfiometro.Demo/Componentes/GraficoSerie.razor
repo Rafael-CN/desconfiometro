@@ -1,0 +1,53 @@
+@* Histórico de preço como linha, com a faixa justa ao fundo, o "de" anunciado tracejado e o preço de hoje em destaque. *@
+
+<figure class="grafico">
+    <svg viewBox="0 0 @Formato.Svg(Grafico.Largura) @Formato.Svg(Grafico.Altura)" role="img" aria-label="@Descricao">
+        @foreach (var marca in Modelo.Marcas)
+        {
+            <g>
+            <line class="grade" x1="@Formato.Svg(Grafico.MargemEsquerda)" x2="@Formato.Svg(Grafico.Largura - Grafico.MargemDireita)"
+                  y1="@Formato.Svg(marca.Y)" y2="@Formato.Svg(marca.Y)" />
+            <text class="eixo" x="@Formato.Svg(Grafico.MargemEsquerda - 8)" y="@Formato.Svg(marca.Y + 4)">@marca.Rotulo</text>
+            </g>
+        }
+
+        @if (Modelo.FaixaTopo is { } topo && Modelo.FaixaBase is { } fundo)
+        {
+            <rect class="faixa" x="@Formato.Svg(Grafico.MargemEsquerda)" y="@Formato.Svg(topo)"
+                  width="@Formato.Svg(Grafico.Largura - Grafico.MargemEsquerda - Grafico.MargemDireita)"
+                  height="@Formato.Svg(Math.Max(fundo - topo, 1))" />
+        }
+
+        @if (Modelo.DeY is { } deY)
+        {
+            <line class="de" x1="@Formato.Svg(Grafico.MargemEsquerda)" x2="@Formato.Svg(Grafico.Largura - Grafico.MargemDireita)"
+                  y1="@Formato.Svg(deY)" y2="@Formato.Svg(deY)" />
+        }
+
+        <polyline class="serie" points="@Modelo.Linha" />
+        <circle class="hoje @Tom" cx="@Formato.Svg(Modelo.AtualX)" cy="@Formato.Svg(Modelo.AtualY)" r="7" />
+    </svg>
+    <figcaption>
+        <span class="chave serie">histórico</span>
+        @if (Modelo.FaixaTopo is not null)
+        {
+            <span class="chave faixa">faixa justa</span>
+        }
+        @if (Modelo.DeY is not null)
+        {
+            <span class="chave de">"de" anunciado</span>
+        }
+        <span class="chave hoje @Tom">hoje</span>
+    </figcaption>
+</figure>
+
+@code {
+    [Parameter, EditorRequired]
+    public Grafico Modelo { get; set; } = default!;
+
+    [Parameter, EditorRequired]
+    public string Tom { get; set; } = "neutro";
+
+    [Parameter]
+    public string Descricao { get; set; } = "Histórico de preço";
+}

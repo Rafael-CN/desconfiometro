@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <!--
+    Demo pública: roda no navegador, sem servidor. Só referencia o domínio, o motor de referência
+    e o gerador de séries sintéticas; nada de banco, fila ou fonte de preço.
+  -->
+  <PropertyGroup>
+    <RootNamespace>Desconfiometro.Demo</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Desconfiometro.Domain\Desconfiometro.Domain.csproj" />
+    <ProjectReference Include="..\Desconfiometro.Laudo.Referencia\Desconfiometro.Laudo.Referencia.csproj" />
+    <ProjectReference Include="..\Desconfiometro.Sinteticos\Desconfiometro.Sinteticos.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Desconfiometro.Demo.Tests" />
+  </ItemGroup>
+
+</Project>

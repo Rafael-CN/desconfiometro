@@ -1,0 +1,204 @@
+@using LaudoDoDominio = Desconfiometro.Domain.Laudo
+@inject ILaudoEngine Motor
+
+<main class="pagina">
+    <header class="topo">
+        <p class="marca">Desconfi<span class="circunflexo">ô</span>metro</p>
+        <h1>Diz se a promoção é real.</h1>
+        <p class="intro">
+            Escolha um caso, veja o histórico de preço e o laudo. Tudo roda no seu navegador,
+            com preços fabricados e o motor de referência do projeto.
+        </p>
+    </header>
+
+    <div class="modos" role="tablist" aria-label="De onde vêm os preços">
+        <button role="tab" aria-selected="@(!modoProprio)" class="@(modoProprio ? null : "ativo")" @onclick="() => TrocarModo(false)">Casos de exemplo</button>
+        <button role="tab" aria-selected="@modoProprio" class="@(modoProprio ? "ativo" : null)" @onclick="() => TrocarModo(true)">Seus números</button>
+    </div>
+
+    @if (!modoProprio)
+    {
+        <div class="casos">
+            @foreach (var c in CasosDeExemplo.Todos)
+            {
+                <button aria-pressed="@(c == caso)" class="caso @(c == caso ? "ativo" : null)" @onclick="() => Escolher(c)">@c.Nome</button>
+            }
+        </div>
+        <p class="descricao">
+            @caso.Descricao
+            <button class="link" @onclick="OutraAmostra">Outra amostra</button>
+        </p>
+    }
+    else
+    {
+        <form class="proprio" @onsubmit="AvaliarProprio">
+            <label>
+                Histórico, do mais antigo para o mais novo (um preço por linha)
+                <textarea rows="6" @bind="textoHistorico"></textarea>
+            </label>
+            <div class="linha">
+                <label>
+                    Preço de hoje
+                    <input inputmode="decimal" @bind="textoAtual" />
+                </label>
+                <label>
+                    "De" anunciado (opcional)
+                    <input inputmode="decimal" @bind="textoDe" />
+                </label>
+            </div>
+            <button type="submit" class="primario">Pedir laudo</button>
+            @if (erro is not null)
+            {
+                <p class="erro" role="alert">@erro</p>
+            }
+        </form>
+    }
+
+    @if (resultado is not null)
+    {
+        var laudo = resultado.Laudo;
+        var tom = Rotulos.Tom(laudo.Veredito);
+        <section class="laudo @tom" aria-live="polite" data-veredito="@laudo.Veredito">
+            <p class="rotulo">Laudo</p>
+            <p class="selo">@Rotulos.Titulo(laudo.Veredito)</p>
+            <p class="explica">@Rotulos.Explicacao(laudo.Veredito)</p>
+            <p class="motivo">@laudo.Motivo</p>
+            <dl>
+                <div>
+                    <dt>Preço de hoje</dt>
+                    <dd>@Formato.Dinheiro(laudo.PrecoAtual.Valor)</dd>
+                </div>
+                @if (resultado.De is { } de)
+                {
+                    <div>
+                        <dt>"De" anunciado</dt>
+                        <dd><s>@Formato.Dinheiro(de)</s></dd>
+                    </div>
+                }
+                @if (laudo.FaixaJusta is { } faixa)
+                {
+                    <div>
+                        <dt>Faixa justa</dt>
+                        <dd>@Formato.Dinheiro(faixa.Minimo.Valor) a @Formato.Dinheiro(faixa.Maximo.Valor)</dd>
+                    </div>
+                    <div>
+                        <dt>Desvio</dt>
+                        <dd>@Formato.Desvio(laudo.Desvio)</dd>
+                    </div>
+                }
+                <div>
+                    <dt>Histórico</dt>
+                    <dd>@resultado.Historico.Count dias</dd>
+                </div>
+            </dl>
+        </section>
+
+        <GraficoSerie Modelo="resultado.Grafico" Tom="@tom"
+                      Descricao="@($"Histórico de {resultado.Historico.Count} dias; hoje {Formato.Dinheiro(laudo.PrecoAtual.Valor)}.")" />
+    }
+
+    <footer class="rodape">
+        <p>
+            Demo com o motor de referência, de código aberto: mediana do histórico e faixas fixas.
+            O motor que avalia ofertas de verdade é outro e não roda aqui. Nenhum preço desta página é real.
+        </p>
+    </footer>
+</main>
+
+@code {
+    private const int DiasDeHistorico = 90;
+    private const int SementeInicial = 7;
+    private const string LojaDaLista = "sua-lista";
+
+    private bool modoProprio;
+    private CasoDeExemplo caso = CasosDeExemplo.Todos[0];
+    private int semente = SementeInicial;
+    private string textoHistorico = string.Join('\n', "1.299,00 1.289,90 1.310,00 1.299,00 1.305,50 1.279,00 1.299,90 1.315,00 1.299,00 1.289,00 1.302,00 1.298,00".Split(' '));
+    private string textoAtual = "999,00";
+    private string textoDe = "1.599,00";
+    private string? erro;
+    private Resultado? resultado;
+
+    private sealed record Resultado(SeriePreco Historico, decimal? De, LaudoDoDominio Laudo, Grafico Grafico);
+
+    protected override void OnInitialized() => AvaliarCaso();
+
+    private void TrocarModo(bool proprio)
+    {
+        modoProprio = proprio;
+        erro = null;
+        if (proprio)
+        {
+            AvaliarProprio();
+        }
+        else
+        {
+            AvaliarCaso();
+        }
+    }
+
+    private void Escolher(CasoDeExemplo novo)
+    {
+        caso = novo;
+        semente = SementeInicial;
+        AvaliarCaso();
+    }
+
+    private void OutraAmostra()
+    {
+        semente++;
+        AvaliarCaso();
+    }
+
+    private void AvaliarCaso()
+    {
+        var serie = GeradorDeSeries.Gerar(caso.Cenario, semente, DiasDeHistorico, caso.PrecoBase);
+        Mostrar(serie.Historico, serie.Atual, serie.PrecoAnunciadoDe);
+    }
+
+    private void AvaliarProprio()
+    {
+        erro = null;
+        var (precos, erroDaLista) = LeitorDePrecos.LerLista(textoHistorico);
+        if (erroDaLista is not null)
+        {
+            erro = erroDaLista;
+            return;
+        }
+
+        if (precos.Count == 0)
+        {
+            erro = "Cole pelo menos um preço no histórico.";
+            return;
+        }
+
+        if (!LeitorDePrecos.TryLer(textoAtual, out var atual))
+        {
+            erro = "O preço de hoje precisa ser um valor maior que zero.";
+            return;
+        }
+
+        decimal? de = null;
+        if (!string.IsNullOrWhiteSpace(textoDe))
+        {
+            if (!LeitorDePrecos.TryLer(textoDe, out var valorDe))
+            {
+                erro = "O \"de\" anunciado precisa ser um valor maior que zero, ou ficar vazio.";
+                return;
+            }
+
+            de = valorDe;
+        }
+
+        var hoje = new DateTimeOffset(DateTime.UtcNow.Date, TimeSpan.Zero);
+        var historico = new SeriePreco(precos.Select((p, i) => new PontoDePreco(new Preco(p), hoje.AddDays(i - precos.Count), LojaDaLista)));
+        Mostrar(historico, new PontoDePreco(new Preco(atual), hoje, LojaDaLista), de);
+    }
+
+    private void Mostrar(SeriePreco historico, PontoDePreco atual, decimal? de)
+    {
+        var laudo = Motor.Avaliar(historico, atual, de);
+        var grafico = Grafico.Montar(historico, atual.Valor, laudo.FaixaJusta, de);
+        resultado = new Resultado(historico, de, laudo, grafico);
+    }
+}

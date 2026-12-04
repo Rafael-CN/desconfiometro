@@ -133,6 +133,12 @@ public sealed class MotorDeReferencia : ILaudoEngine
     private static string Percentual(decimal fracao) =>
         Math.Round(fracao * 100m, 0, MidpointRounding.AwayFromZero).ToString("0", CultureInfo.InvariantCulture) + "%";
 
-    private static string Dinheiro(decimal valor, string moeda) =>
-        $"{moeda} {valor.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',')}";
+    // Formato brasileiro (R$ 1.234,56) montado à mão: a solução roda com InvariantGlobalization.
+    private static string Dinheiro(decimal valor, string moeda)
+    {
+        var numero = Math.Round(valor, 2, MidpointRounding.AwayFromZero)
+            .ToString("#,0.00", CultureInfo.InvariantCulture)
+            .Replace(',', '_').Replace('.', ',').Replace('_', '.');
+        return (moeda == "BRL" ? "R$" : moeda) + " " + numero;
+    }
 }

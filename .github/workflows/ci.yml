@@ -36,3 +36,6 @@ jobs:
       # Os testes de integração usam Testcontainers (Docker já vem no ubuntu-latest).
       - name: Test
         run: dotnet test --solution Desconfiometro.slnx --no-build --configuration Release
+      # A demo é publicada como site estático (ADR 0006); o publish pega erro que o build não pega.
+      - name: Publish demo
+        run: dotnet publish src/Desconfiometro.Demo --configuration Release --output artifacts/demo
