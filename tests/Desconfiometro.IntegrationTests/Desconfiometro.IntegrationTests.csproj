@@ -6,6 +6,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
     <PackageReference Include="Testcontainers.PostgreSql" />
+    <PackageReference Include="Testcontainers.RabbitMq" />
     <PackageReference Include="Npgsql" />
     <PackageReference Include="xunit.v3" />
   </ItemGroup>
@@ -14,5 +15,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Services\Desconfiometro.Api\Desconfiometro.Api.csproj" />
+    <ProjectReference Include="..\..\src\Services\Desconfiometro.Agregador\Desconfiometro.Agregador.csproj" Aliases="AgregadorServico" />
   </ItemGroup>
 </Project>

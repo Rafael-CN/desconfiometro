@@ -1,9 +1,13 @@
-namespace Desconfiometro.Contracts;
+namespace Desconfiometro.Contracts.V1;
+
+// Versão 1 dos eventos. Mudança incompatível: novo namespace V2 e novo [Evento] com versão 2.
 
 /// <summary>Um produto passou a ser acompanhado.</summary>
+[Evento("item-cadastrado", 1)]
 public sealed record ItemCadastrado(Guid ItemId, string Nome, DateTimeOffset CadastradoEm);
 
 /// <summary>Uma oferta foi lida de uma loja.</summary>
+[Evento("oferta-coletada", 1)]
 public sealed record OfertaColetada(
     Guid OfertaId,
     string Loja,
@@ -14,6 +18,7 @@ public sealed record OfertaColetada(
     DateTimeOffset ColetadaEm);
 
 /// <summary>Uma oferta foi associada a um item e entrou no histórico de preços.</summary>
+[Evento("preco-registrado", 1)]
 public sealed record PrecoRegistrado(
     Guid ItemId,
     Guid OfertaId,
@@ -23,6 +28,7 @@ public sealed record PrecoRegistrado(
     DateTimeOffset RegistradoEm);
 
 /// <summary>Um laudo sobre a promoção de um item foi emitido.</summary>
+[Evento("laudo-emitido", 1)]
 public sealed record LaudoEmitido(
     Guid LaudoId,
     Guid ItemId,
@@ -31,6 +37,7 @@ public sealed record LaudoEmitido(
     DateTimeOffset EmitidoEm);
 
 /// <summary>Um alerta com o laudo chegou ao destino.</summary>
+[Evento("alerta-enviado", 1)]
 public sealed record AlertaEnviado(
     Guid AlertaId,
     Guid LaudoId,
