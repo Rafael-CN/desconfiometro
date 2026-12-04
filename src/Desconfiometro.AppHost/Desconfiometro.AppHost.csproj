@@ -1,0 +1,19 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <NoWarn>$(NoWarn);ASPIRE010</NoWarn>
+    <UserSecretsId>desconfiometro-apphost</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" />
+    <PackageReference Include="Aspire.Hosting.RabbitMQ" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Services\Desconfiometro.Coletor\Desconfiometro.Coletor.csproj" />
+    <ProjectReference Include="..\Services\Desconfiometro.Agregador\Desconfiometro.Agregador.csproj" />
+    <ProjectReference Include="..\Services\Desconfiometro.Laudo\Desconfiometro.Laudo.csproj" />
+    <ProjectReference Include="..\Services\Desconfiometro.Notificador\Desconfiometro.Notificador.csproj" />
+    <ProjectReference Include="..\Services\Desconfiometro.Api\Desconfiometro.Api.csproj" />
+    <ProjectReference Include="..\Services\Desconfiometro.Painel\Desconfiometro.Painel.csproj" />
+  </ItemGroup>
+</Project>

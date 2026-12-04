@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\..\Desconfiometro.ServiceDefaults\Desconfiometro.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\Desconfiometro.Contracts\Desconfiometro.Contracts.csproj" />
+  </ItemGroup>
+</Project>

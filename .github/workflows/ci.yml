@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: |
+            Directory.Packages.props
+            **/*.csproj
+
+      - name: Restore
+        run: dotnet restore Desconfiometro.slnx
+
+      - name: Build
+        run: dotnet build Desconfiometro.slnx --no-restore --configuration Release
+
+      # Os testes de integração usam Testcontainers (Docker já vem no ubuntu-latest).
+      - name: Test
+        run: dotnet test --solution Desconfiometro.slnx --no-build --configuration Release

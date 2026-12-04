@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Desconfiometro.AppHost/Desconfiometro.AppHost.csproj" />
+    <Project Path="src/Desconfiometro.BuildingBlocks/Desconfiometro.BuildingBlocks.csproj" />
+    <Project Path="src/Desconfiometro.Contracts/Desconfiometro.Contracts.csproj" />
+    <Project Path="src/Desconfiometro.Domain/Desconfiometro.Domain.csproj" />
+    <Project Path="src/Desconfiometro.ServiceDefaults/Desconfiometro.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/">
+    <Project Path="src/Services/Desconfiometro.Agregador/Desconfiometro.Agregador.csproj" />
+    <Project Path="src/Services/Desconfiometro.Api/Desconfiometro.Api.csproj" />
+    <Project Path="src/Services/Desconfiometro.Coletor/Desconfiometro.Coletor.csproj" />
+    <Project Path="src/Services/Desconfiometro.Laudo/Desconfiometro.Laudo.csproj" />
+    <Project Path="src/Services/Desconfiometro.Notificador/Desconfiometro.Notificador.csproj" />
+    <Project Path="src/Services/Desconfiometro.Painel/Desconfiometro.Painel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Desconfiometro.Domain.Tests/Desconfiometro.Domain.Tests.csproj" />
+    <Project Path="tests/Desconfiometro.IntegrationTests/Desconfiometro.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
