@@ -9,11 +9,15 @@ using AgregadorServico::Desconfiometro.Agregador;
 using Desconfiometro.BuildingBlocks.Mensageria;
 using Desconfiometro.Coleta.Fake;
 using ColetorServico::Desconfiometro.Coletor;
+using ColetorServico::Desconfiometro.Coletor.Catalogo;
+using Desconfiometro.Coleta.JsonLd;
 using Desconfiometro.Coleta;
 using Desconfiometro.Contracts.V1;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using Npgsql;
 using Testcontainers.PostgreSql;
 using Testcontainers.RabbitMq;
@@ -151,6 +155,41 @@ public sealed class OutboxTests : IAsyncLifetime
 
         Assert.Equal(1, PrecoRegistradoProbeHandler.Recebidos.Count(p => p.OfertaId == oferta.OfertaId));
         Assert.Equal(1, await ContarOfertasAsync(oferta.OfertaId));
+    }
+
+    [Fact]
+    public async Task Produto_do_catalogo_vira_preco_registrado()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        // Página sintética no formato schema.org das lojas oficiais (nenhum dado de loja real entra no repositório).
+        const string html = """
+            <html><head><script type="application/ld+json">
+            {"@context":"https://schema.org","@type":"Product","name":"Produto do catálogo","gtin13":"7891234567895",
+             "offers":{"@type":"Offer","price":"4321.09","priceCurrency":"BRL","availability":"https://schema.org/InStock"}}
+            </script></head></html>
+            """;
+        var produto = new ProdutoDoCatalogo(Guid.NewGuid(), "Produto do catálogo", "Loja", new Uri($"https://loja.example/p/{Guid.NewGuid():N}"));
+        using var http = new HttpClient(new HandlerHtml(html));
+        var coleta = new ColetaDoCatalogo(
+            new FonteJsonLd(http, new FonteJsonLdOpcoes { MaxTentativas = 1 }),
+            new PublicadorWolverine(_coletor.Services.GetRequiredService<IServiceScopeFactory>()),
+            Options.Create(new ColetaDoCatalogoOptions()),
+            TimeProvider.System,
+            NullLogger.Instance,
+            esperar: null,
+            sorteio: null);
+
+        var resumo = await coleta.ExecutarAsync([produto], ct);
+
+        Assert.Equal(new ResumoDaRodada(1, 0, 0), resumo);
+        await EsperarAsync(() => PrecoRegistradoProbeHandler.Recebidos.Any(p => p.Valor == 4321.09m));
+        Assert.Equal(1, await EscalarAsync($"SELECT count(*) FROM agregador.ofertas_recebidas WHERE \"Url\" = '{produto.Url.AbsoluteUri}' AND \"Ean\" = '7891234567895'"));
+    }
+
+    private sealed class HandlerHtml(string html) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(html, System.Text.Encoding.UTF8, "text/html") });
     }
 
     private static OfertaColetada NovaOferta() =>

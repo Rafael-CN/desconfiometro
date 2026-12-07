@@ -5,7 +5,12 @@
     <ProjectReference Include="..\..\Desconfiometro.Domain\Desconfiometro.Domain.csproj" />
     <ProjectReference Include="..\..\Desconfiometro.BuildingBlocks\Desconfiometro.BuildingBlocks.csproj" />
     <ProjectReference Include="..\..\Desconfiometro.Coleta.Abstractions\Desconfiometro.Coleta.Abstractions.csproj" />
+    <ProjectReference Include="..\..\Desconfiometro.Coleta.JsonLd\Desconfiometro.Coleta.JsonLd.csproj" />
     <!-- A fonte fake só é registrada em Development (ver Program.cs). -->
     <ProjectReference Include="..\..\Desconfiometro.Coleta.Fake\Desconfiometro.Coleta.Fake.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- O catálogo vive na raiz do repo (versionado e revisável) e vai junto do executável. -->
+    <None Include="..\..\..\catalogo\produtos.json" Link="catalogo\produtos.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

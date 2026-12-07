@@ -21,4 +21,16 @@ internal static partial class ColetaLog
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Oferta publicada: fonte {Fonte}, loja {Loja}, {Preco} {Moeda}.")]
     public static partial void OfertaPublicada(this ILogger log, string fonte, string loja, decimal preco, string moeda);
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Catálogo carregado: {Produtos} produto(s) de {Lojas} loja(s).")]
+    public static partial void CatalogoCarregado(this ILogger log, int produtos, int lojas);
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Próxima coleta do catálogo em {Quando:O}.")]
+    public static partial void ProximaColeta(this ILogger log, DateTimeOffset quando);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Coleta do catálogo pulada: o dia {Dia} já teve {Feitas} rodada(s).")]
+    public static partial void TetoDiario(this ILogger log, DateOnly dia, int feitas);
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Rodada do catálogo: {Coletados} coletado(s), {Falhas} falha(s), {Pulados} pulado(s) por bloqueio.")]
+    public static partial void RodadaConcluida(this ILogger log, int coletados, int falhas, int pulados);
 }
