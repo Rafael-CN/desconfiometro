@@ -43,5 +43,12 @@ public sealed class OfertaRecebida
 
     public DateTimeOffset ColetadaEm { get; set; }
 
+    /// <summary>Preço "de" anunciado (o riscado), quando a fonte informa.</summary>
+    public decimal? PrecoDe { get; set; }
+
+    public string? Ean { get; set; }
+
+    public string? Sku { get; set; }
+
     public DateTimeOffset RecebidaEm { get; set; }
 }

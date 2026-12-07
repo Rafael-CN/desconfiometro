@@ -122,6 +122,32 @@ public sealed class LaudoTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Preco_normal_com_de_inflado_sai_como_Falsa()
+    {
+        var serie = GeradorDeSeries.Gerar(Cenario.BlackFridayFalsa, semente: 7);
+        Assert.NotNull(serie.PrecoAnunciadoDe);
+        var item = Guid.NewGuid();
+        var bus = _agregador.Services.GetRequiredService<IMessageBus>();
+
+        foreach (var ponto in serie.Historico)
+        {
+            await bus.PublishAsync(Preco(item, ponto));
+        }
+
+        await EsperarAsync(async () => await EscalarAsync($"SELECT count(*) FROM laudo.pontos_de_preco WHERE \"ItemId\" = '{item}'") == serie.Historico.Count);
+
+        var atual = Preco(item, serie.Atual) with { PrecoDe = serie.PrecoAnunciadoDe };
+        await bus.PublishAsync(atual);
+
+        var esperado = new MotorDeReferencia().Avaliar(serie.Historico, serie.Atual, serie.PrecoAnunciadoDe);
+        Assert.Equal(Veredito.Falsa, esperado.Veredito);
+
+        await EsperarAsync(() => LaudoEmitidoProbeHandler.Recebidos.Any(e => e.ItemId == item && e.Resumo == esperado.Motivo));
+        var evento = LaudoEmitidoProbeHandler.Recebidos.Last(e => e.ItemId == item && e.Resumo == esperado.Motivo);
+        Assert.Equal(nameof(Veredito.Falsa), evento.Veredito);
+    }
+
+    [Fact]
     public async Task Mensagem_duplicada_nao_duplica_ponto_nem_laudo()
     {
         var item = Guid.NewGuid();

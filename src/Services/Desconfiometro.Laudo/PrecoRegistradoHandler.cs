@@ -74,8 +74,7 @@ public static partial class PrecoRegistradoHandler
         var historico = new SeriePreco(anteriores.Select(p => new PontoDePreco(new Preco(p.Valor, p.Moeda), p.Data, p.Loja)));
         var atual = new PontoDePreco(new Preco(mensagem.Valor, moeda), mensagem.RegistradoEm, mensagem.Loja);
 
-        // PrecoRegistrado não traz o "de" anunciado, então o motor avalia sem ele (sem Falsa por desconto anunciado).
-        LaudoDoDominio laudo = motor.Avaliar(historico, atual);
+        LaudoDoDominio laudo = motor.Avaliar(historico, atual, mensagem.PrecoDe);
 
         var alertar = DeveAlertar(laudo.Veredito);
         var guardado = new LaudoGuardado

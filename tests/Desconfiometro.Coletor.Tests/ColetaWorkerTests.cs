@@ -98,13 +98,14 @@ public sealed class OfertaMapeamentoTests
     [Fact]
     public void Mapeia_campos_e_gera_id_novo_a_cada_coleta()
     {
-        var bruta = new OfertaBruta("Loja", new Uri("https://loja.example/p"), "Produto", 9.9m, "BRL", DateTimeOffset.UnixEpoch.AddDays(1));
+        var bruta = new OfertaBruta("Loja", new Uri("https://loja.example/p"), "Produto", 9.9m, "BRL", DateTimeOffset.UnixEpoch.AddDays(1), 19.9m, "7891234567895", "SKU-1");
 
         var a = OfertaMapeamento.ParaEvento(bruta);
         var b = OfertaMapeamento.ParaEvento(bruta);
 
         Assert.Equal(("Loja", "https://loja.example/p", "Produto", 9.9m, "BRL"), (a.Loja, a.Url, a.Titulo, a.Preco, a.Moeda));
         Assert.Equal(bruta.ColetadaEm, a.ColetadaEm);
+        Assert.Equal((19.9m, "7891234567895", "SKU-1"), (a.PrecoDe, a.Ean, a.Sku));
         Assert.NotEqual(a.OfertaId, b.OfertaId);
     }
 }

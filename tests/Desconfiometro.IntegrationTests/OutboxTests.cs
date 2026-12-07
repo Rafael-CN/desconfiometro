@@ -1,4 +1,5 @@
 extern alias AgregadorServico;
+extern alias ColetorServico;
 
 using System.Collections.Concurrent;
 using System.Globalization;
@@ -6,6 +7,9 @@ using System.Net;
 using System.Net.Sockets;
 using AgregadorServico::Desconfiometro.Agregador;
 using Desconfiometro.BuildingBlocks.Mensageria;
+using Desconfiometro.Coleta.Fake;
+using ColetorServico::Desconfiometro.Coletor;
+using Desconfiometro.Coleta;
 using Desconfiometro.Contracts.V1;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -96,6 +100,22 @@ public sealed class OutboxTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Oferta_da_FonteFake_chega_ao_agregador_com_ean_sku_e_preco_de()
+    {
+        var item = new ItemMonitorado(Guid.NewGuid(), "Produto de teste", Ean: "7891234567895", Sku: "SKU-123");
+        var resultado = await new FonteFake().ColetarAsync(item, TestContext.Current.CancellationToken);
+        var bruta = Assert.Single(resultado.Ofertas, o => o.PrecoDe is not null);
+        var oferta = OfertaMapeamento.ParaEvento(bruta);
+
+        await _coletor.Services.GetRequiredService<IMessageBus>().PublishAsync(oferta);
+
+        await EsperarAsync(() => PrecoRegistradoProbeHandler.Recebidos.Any(p => p.OfertaId == oferta.OfertaId));
+        Assert.Equal("7891234567895", await TextoAsync(oferta.OfertaId, "Ean"));
+        Assert.Equal("SKU-123", await TextoAsync(oferta.OfertaId, "Sku"));
+        Assert.Equal(bruta.PrecoDe, PrecoRegistradoProbeHandler.Recebidos.Single(p => p.OfertaId == oferta.OfertaId).PrecoDe);
+    }
+
+    [Fact]
     public async Task Broker_fora_do_ar_deixa_o_evento_na_outbox_e_ele_sai_quando_volta()
     {
         var ct = TestContext.Current.CancellationToken;
@@ -153,6 +173,15 @@ public sealed class OutboxTests : IAsyncLifetime
         _hosts.Add(host);
         await host.StartAsync(TestContext.Current.CancellationToken);
         return host;
+    }
+
+    private async Task<string?> TextoAsync(Guid ofertaId, string coluna)
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await using var conexao = new NpgsqlConnection(_postgres.GetConnectionString());
+        await conexao.OpenAsync(ct);
+        await using var comando = new NpgsqlCommand($"SELECT \"{coluna}\" FROM agregador.ofertas_recebidas WHERE \"OfertaId\" = '{ofertaId}'", conexao);
+        return await comando.ExecuteScalarAsync(ct) as string;
     }
 
     private async Task<long> ContarOfertasAsync(Guid ofertaId) =>

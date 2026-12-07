@@ -26,7 +26,7 @@ public static class OfertaMapeamento
 {
     /// <summary>
     /// Converte a oferta bruta no evento. Cada coleta gera um <c>OfertaId</c> novo (a idempotência do Agregador
-    /// protege de reentrega, não de coletas repetidas). EAN, SKU e preço "de" ainda não existem no evento v1.
+    /// protege de reentrega, não de coletas repetidas). EAN, SKU e preço "de" seguem como campos opcionais.
     /// </summary>
     public static OfertaColetada ParaEvento(OfertaBruta oferta)
     {
@@ -38,6 +38,9 @@ public static class OfertaMapeamento
             oferta.Titulo,
             oferta.Preco,
             oferta.Moeda,
-            oferta.ColetadaEm);
+            oferta.ColetadaEm,
+            oferta.PrecoDe,
+            oferta.Ean,
+            oferta.Sku);
     }
 }

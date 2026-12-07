@@ -16,6 +16,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Services\Desconfiometro.Api\Desconfiometro.Api.csproj" />
     <ProjectReference Include="..\..\src\Services\Desconfiometro.Agregador\Desconfiometro.Agregador.csproj" Aliases="AgregadorServico" />
+    <ProjectReference Include="..\..\src\Services\Desconfiometro.Coletor\Desconfiometro.Coletor.csproj" Aliases="ColetorServico" />
+    <ProjectReference Include="..\..\src\Desconfiometro.Coleta.Fake\Desconfiometro.Coleta.Fake.csproj" />
     <ProjectReference Include="..\..\src\Services\Desconfiometro.Laudo\Desconfiometro.Laudo.csproj" Aliases="LaudoServico" />
     <ProjectReference Include="..\..\src\Desconfiometro.Laudo.Referencia\Desconfiometro.Laudo.Referencia.csproj" />
     <ProjectReference Include="..\..\src\Desconfiometro.Sinteticos\Desconfiometro.Sinteticos.csproj" />

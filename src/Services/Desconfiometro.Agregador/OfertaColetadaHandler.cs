@@ -31,10 +31,13 @@ public static class OfertaColetadaHandler
             Preco = mensagem.Preco,
             Moeda = mensagem.Moeda,
             ColetadaEm = mensagem.ColetadaEm,
+            PrecoDe = mensagem.PrecoDe,
+            Ean = mensagem.Ean,
+            Sku = mensagem.Sku,
             RecebidaEm = agora,
         });
 
         // Sem casamento de produto ainda (outro card): ItemId vazio.
-        return new PrecoRegistrado(Guid.Empty, mensagem.OfertaId, mensagem.Preco, mensagem.Moeda, mensagem.Loja, agora);
+        return new PrecoRegistrado(Guid.Empty, mensagem.OfertaId, mensagem.Preco, mensagem.Moeda, mensagem.Loja, agora, mensagem.PrecoDe);
     }
 }
