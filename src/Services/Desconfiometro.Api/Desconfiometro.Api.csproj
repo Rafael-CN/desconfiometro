@@ -1,5 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\Desconfiometro.ServiceDefaults\Desconfiometro.ServiceDefaults.csproj" />
     <ProjectReference Include="..\..\Desconfiometro.Contracts\Desconfiometro.Contracts.csproj" />
     <ProjectReference Include="..\..\Desconfiometro.Domain\Desconfiometro.Domain.csproj" />

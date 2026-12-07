@@ -29,7 +29,8 @@ var agregador = builder.AddProject<Projects.Desconfiometro_Agregador>("agregador
 var laudo = builder.AddProject<Projects.Desconfiometro_Laudo>("laudo");
 var notificador = builder.AddProject<Projects.Desconfiometro_Notificador>("notificador");
 var api = builder.AddProject<Projects.Desconfiometro_Api>("api")
-    .WithExternalHttpEndpoints();
+    .WithExternalHttpEndpoints()
+    .WithReference(laudo);
 var painel = builder.AddProject<Projects.Desconfiometro_Painel>("painel")
     .WithExternalHttpEndpoints()
     .WithReference(api)
