@@ -1,5 +1,7 @@
 # Desconfiômetro
 
+[![CI](https://github.com/Rafael-CN/desconfiometro/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rafael-CN/desconfiometro/actions/workflows/ci.yml)
+
 Diz se a promoção é real.
 
 Tu cadastra o produto que quer. O Desconfiômetro acompanha o preço e só avisa quando ele está de fato abaixo do normal, com um laudo: preço justo, desvio, veredito e o motivo em uma linha.
@@ -71,6 +73,17 @@ dotnet run --project src/Desconfiometro.AppHost
 ```
 
 O Aspire sobe o Postgres, o RabbitMQ e os serviços, e abre o painel de observabilidade local.
+
+#### Dados locais
+
+Sem configurar nada, o AppHost sobe Postgres e RabbitMQ sem volume e com senha sorteada pelo Aspire: os dados somem ao derrubar.
+
+Para os dados sobreviverem a derrubar e subir, defina uma vez as senhas com os user-secrets do AppHost (valores à tua escolha); com elas, Postgres e RabbitMQ usam volume persistente. Se trocar a senha depois, apague os volumes antigos (`docker volume ls`, procure os do `postgres` e do `rabbitmq`).
+
+```bash
+dotnet user-secrets set Parameters:postgres-password "<senha>" --project src/Desconfiometro.AppHost
+dotnet user-secrets set Parameters:rabbitmq-password "<senha>" --project src/Desconfiometro.AppHost
+```
 
 ### Demo no navegador
 
