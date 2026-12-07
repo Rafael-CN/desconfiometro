@@ -1,0 +1,180 @@
+{
+  "itens": [
+    {
+      "id": "219bbc55-a001-41e6-bc86-da5d69e0d22a",
+      "nome": "SSD WD Blue SN5000 1 TB NVMe",
+      "loja": "KaBuM!",
+      "url": "https://www.kabum.com.br/produto/729815/ssd-sandisk-wd-blue-sn5000-nvme-1tb-m-2-pcle-gen4-ncache-4-0-leitura-5-150mb-s-e-gravacao-4-900mb-s-wds100t4b0e"
+    },
+    {
+      "id": "e5de07f4-b2a1-4efb-8a2a-9f0cf9af1025",
+      "nome": "Mouse Logitech G502 HERO",
+      "loja": "KaBuM!",
+      "url": "https://www.kabum.com.br/produto/98244/mouse-gamer-logitech-g502-hero-com-rgb-lightsync-ajustes-de-peso-11-botoes-programaveis-sensor-hero-25k-910-005550"
+    },
+    {
+      "id": "74568a17-dda4-40f6-b844-204020c84a03",
+      "nome": "Mouse Logitech G203 Lightsync preto",
+      "loja": "KaBuM!",
+      "url": "https://www.kabum.com.br/produto/112948/mouse-gamer-logitech-g203-lightsync-rgb-efeito-de-ondas-de-cores-6-botoes-programaveis-e-ate-8-000-dpi-preto-910-005793"
+    },
+    {
+      "id": "1bd00221-4589-4b40-af65-9f7c8ab063e1",
+      "nome": "Headset HyperX Cloud III",
+      "loja": "KaBuM!",
+      "url": "https://www.kabum.com.br/produto/467535/headset-gamer-hyperx-cloud-iii-dts-drivers-53mm-usb-pc-ps5-ps4-xbox-series-x-s-xbox-one-nintendo-switch-mobile-preto-e-vermelho-727a9aa"
+    },
+    {
+      "id": "591d339a-43c9-4722-8b81-ba37f5280895",
+      "nome": "Fonte Corsair CX750 750 W",
+      "loja": "KaBuM!",
+      "url": "https://www.kabum.com.br/produto/516057/fonte-corsair-cx-series-cx750-750w-80-plus-bronze-com-cabo-preto-cp-9020279-br"
+    },
+    {
+      "id": "76846f60-8a3b-4bb5-90ee-0ebba6f97f32",
+      "nome": "Geladeira Consul CRB39AB 342 L 110 V",
+      "loja": "Carrefour",
+      "url": "https://www.carrefour.com.br/geladeira-consul-frost-free-342-litros-branca-com-gavetao-hortifruti-crb39ab-110v-8950121/p",
+      "ean": "7891129184657"
+    },
+    {
+      "id": "817cc692-ca60-4964-9b01-c10a38279274",
+      "nome": "Bebedouro Electrolux BE11X",
+      "loja": "Carrefour",
+      "url": "https://www.carrefour.com.br/bebedouro-de-garrafao-electrolux-be11x-agua-gelada-natural-e-fria-20-litros-prata-bivolt-5092604/p",
+      "ean": "7896584072235"
+    },
+    {
+      "id": "ce4e759d-caee-47d5-b7bf-b2c630dbd513",
+      "nome": "Fogão Consul 6 bocas CFS6NAB",
+      "loja": "Consul",
+      "url": "https://www.consul.com.br/fogao-piso-consul-6-bocas-cfs6nab/p",
+      "ean": "7891129246607"
+    },
+    {
+      "id": "b28d5e75-e6d7-4814-9d68-e17f31f28f9d",
+      "nome": "Geladeira Consul Facilite CRB39AB 342 L",
+      "loja": "Consul",
+      "url": "https://www.consul.com.br/geladeira-consul-facilite-frost-free-342-litros-branca-crb39ab/p",
+      "ean": "7891129185418"
+    },
+    {
+      "id": "04067086-4a20-49b6-aa61-f53878bf5bbe",
+      "nome": "Geladeira Consul Biplex CRD37EB 334 L",
+      "loja": "Consul",
+      "url": "https://www.consul.com.br/geladeira-consul-biplex-334-litros-branca-crd37eb/p",
+      "ean": "7891129195448"
+    },
+    {
+      "id": "28948866-c1a9-4fd9-b25a-939363505093",
+      "nome": "Máquina de lavar Brastemp 16 kg BWY16A9",
+      "loja": "Brastemp",
+      "url": "https://www.brastemp.com.br/maquina-de-lavar-brastemp-16kg-cinza-platinum-com-tecnologia-flex-wash-e-ciclo-tira-manchas-advanced-bwy16a9/p",
+      "ean": "7891129576254"
+    },
+    {
+      "id": "2a022fd5-18f0-42f4-a826-d71bd16fd9d8",
+      "nome": "Deo colônia Natura Hoje masculino 100 ml",
+      "loja": "Natura",
+      "url": "https://www.natura.com.br/p/deo-colonia-masculino-natura-hoje-100-ml/NATBRA-13692"
+    },
+    {
+      "id": "d0f46a08-d927-4cd1-a71b-8b143ef5ddb4",
+      "nome": "Kit Natura Ekos Cupuaçu 4 sabonetes",
+      "loja": "Natura",
+      "url": "https://www.natura.com.br/p/presente-natura-ekos-cupuacu-4-sabonetes/NATBRA-199393"
+    },
+    {
+      "id": "7b573d9b-35d9-4b40-aa75-263a1273b20a",
+      "nome": "Kit Natura Tododia 4 sabonetes",
+      "loja": "Natura",
+      "url": "https://www.natura.com.br/p/presente-natura-tododia-sabonetes-banho-de-prosperidade-4-unidades/NATBRA-155898"
+    },
+    {
+      "id": "8530c1da-bfdf-486a-9dc7-a8c86b44d9df",
+      "nome": "iPhone 16",
+      "loja": "Apple",
+      "url": "https://www.apple.com/br/shop/buy-iphone/iphone-16"
+    },
+    {
+      "id": "101d61a3-759f-4e7b-b7f8-9844edbb08de",
+      "nome": "MacBook Air",
+      "loja": "Apple",
+      "url": "https://www.apple.com/br/shop/buy-mac/macbook-air"
+    },
+    {
+      "id": "3e78e7b2-ea25-464d-b81c-61e95020456c",
+      "nome": "Apple Watch",
+      "loja": "Apple",
+      "url": "https://www.apple.com/br/shop/buy-watch/apple-watch"
+    },
+    {
+      "id": "bef566d0-0c84-41d4-84a7-a842e08115fb",
+      "nome": "Galaxy S25 256 GB",
+      "loja": "Samsung",
+      "url": "https://www.samsung.com/br/smartphones/galaxy-s25/buy/"
+    },
+    {
+      "id": "c7d75dd9-7334-4e74-8f6f-4c1a787e0342",
+      "nome": "Disco de churrasco Tramontina Black 40 cm",
+      "loja": "Tramontina",
+      "url": "https://www.tramontina.com.br/disco-tramontina-churrasco-black-em-aco-carbono-nitrocarbonetado-40-cm/20845040.html"
+    },
+    {
+      "id": "21a03c25-3f1b-4285-bffe-502e91ad7391",
+      "nome": "Tábua de churrasco Tramontina redonda",
+      "loja": "Tramontina",
+      "url": "https://www.tramontina.com.br/tabua-para-churrasco-tramontina-redonda-em-madeira-muiracatiara-com-acabamento-envernizado/10004100.html"
+    },
+    {
+      "id": "37ee5608-1980-441e-a69a-779dea823cd7",
+      "nome": "Frigideira para ovo Tramontina Turim 13 cm",
+      "loja": "Tramontina",
+      "url": "https://www.tramontina.com.br/frigideira-para-ovo-tramontina-turim-em-aluminio-com-revestimento-antiaderente-starflon-max-e-cabo-baquelite-chumbo-13-cm-0-4-l/20182013.html"
+    },
+    {
+      "id": "856a55ff-bff5-4ca5-9b4d-498f75bfca45",
+      "nome": "Jogo de frigideiras Tramontina Turim 2 peças",
+      "loja": "Tramontina",
+      "url": "https://www.tramontina.com.br/jogo-de-frigideiras-tramontina-turim-em-aluminio-com-revestimento-interno-e-externo-em-antiaderente-starflon-max-chumbo-2-pecas/20198660.html"
+    },
+    {
+      "id": "764d66e4-f6ca-4788-af5e-981129e1179a",
+      "nome": "Banco de academia Kikos BAK-80",
+      "loja": "Decathlon",
+      "url": "https://www.decathlon.com.br/banco-academia-kikos-bak-80-2145639318/p",
+      "ean": "7898584111020"
+    },
+    {
+      "id": "0cd90db5-d8de-4a7c-82c0-a8bda7650166",
+      "nome": "Esteira Evolution Fitness EVO 1500 110 V",
+      "loja": "Decathlon",
+      "url": "https://www.decathlon.com.br/esteira-eletrica-evolution-fitness-evo-1500-110v-2145556827/p",
+      "ean": "1095194802423"
+    },
+    {
+      "id": "10c393c5-fa8a-40bd-aebd-ba371f12ddc8",
+      "nome": "Bola de vôlei Wilson Cast Away",
+      "loja": "Decathlon",
+      "url": "https://www.decathlon.com.br/bola-de-volei-wilson-cast-away-naufrago-2145558163/p"
+    },
+    {
+      "id": "d7791239-347f-4feb-b4e6-0ebb401f9b27",
+      "nome": "Moto g35 5G 256 GB",
+      "loja": "Motorola",
+      "url": "https://www.motorola.com.br/smartphone-moto-g35-5g-256gb/p"
+    },
+    {
+      "id": "9ce45ca4-4131-479c-a780-2140d76a8646",
+      "nome": "Motorola Edge 60 Pro 256 GB",
+      "loja": "Motorola",
+      "url": "https://www.motorola.com.br/smartphone-motorola-edge-60-pro-5g-256gb/p"
+    },
+    {
+      "id": "7eb785e7-7020-4183-9d6e-50b5980823fb",
+      "nome": "Moto g37 5G 128 GB",
+      "loja": "Motorola",
+      "url": "https://www.motorola.com.br/smartphone-motorola-moto-g37-5g-128gb/p"
+    }
+  ]
+}

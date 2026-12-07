@@ -13,7 +13,9 @@ public sealed class FonteJsonLdOpcoes
 
     public TimeSpan TimeoutPorRequisicao { get; set; } = TimeSpan.FromSeconds(20);
 
-    public long TamanhoMaximoDaPagina { get; set; } = 2 * 1024 * 1024;
+    /// <summary>Teto da página já descomprimida. Página de loja passa fácil de 3 MB (o HTML traz o estado do app).</summary>
+    public long TamanhoMaximoDaPagina { get; set; } = 8 * 1024 * 1024;
 
-    public string UserAgent { get; set; } = "desconfiometro-coleta/1.0";
+    /// <summary>User-Agent honesto: diz quem coleta e onde ler sobre o projeto.</summary>
+    public string UserAgent { get; set; } = "desconfiometro-coleta/1.0 (+https://github.com/Rafael-CN/desconfiometro)";
 }
